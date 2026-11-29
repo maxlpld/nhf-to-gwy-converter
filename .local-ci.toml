@@ -1,0 +1,8 @@
+# Local CI (~/github/tools/local-ci). No workflow: compile, then import the converter with its dependencies.
+[ci]
+python = "python3"
+install = ["pip install h5py numpy matplotlib"]
+test = [
+  "python -m compileall -q -x '(^|/)\\.venv' .",
+  "MPLBACKEND=Agg python -c 'import convert_nhf_to_gwy'",
+]
